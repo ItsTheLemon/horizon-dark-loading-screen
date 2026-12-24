@@ -1,6 +1,6 @@
 id = "dark_loading_screen"
 name = "Dark Loading Screen"
-version = "1.6.20-h3"
+version = "1.6.20-26.3-h3"
 authors = ["A5b84 (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0-or-later"
 # A native mod: Rust in src/, compiled by the launcher against the game build [native] pins, beside data/ and assets/.
@@ -15,8 +15,8 @@ credits = "Original mod: Dark Loading Screen by A5b84, https://modrinth.com/mod/
 homepage = "https://github.com/ItsTheLemon/horizon-dark-loading-screen"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.

@@ -36,9 +36,9 @@ fn reload_fade(game: &mut Game<'_>) {
     }
     fade::set_reload_clock(clock);
     let (Some(start), finish) = fade::modified(clock, now, &mod_dark_loading_screen::DarkLoadingScreen::config()) else { return };
-    let progress = reload.overlay.frame(now, 0.0, fade::ONE_EASE).progress / 0.95;
+    let progress = reload.overlay.frame(now, 0.0).progress / 0.95;
     let mut overlay = horizon_client::level_loading::ReloadOverlay::default();
-    let _ = overlay.frame(start, progress / (1.0 - 0.95), fade::ONE_EASE);
+    let _ = overlay.frame(start, progress / (1.0 - 0.95));
     if let Some(finish) = finish {
         overlay.finish(finish);
     }

@@ -9,10 +9,6 @@
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-/// The frame time in ticks at which the loading bar moves by a twentieth of the way:
-/// `1 - 0.85^ticks = 0.05`.
-pub const ONE_EASE: f32 = 0.3156143;
-
 use crate::config::config::Config;
 use crate::mixin::loading_overlay_mixin::{modify_fade_in_anim, modify_fade_out_anim};
 use crate::DarkLoadingScreen;
