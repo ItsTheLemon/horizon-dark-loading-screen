@@ -1,0 +1,73 @@
+id = "dark_loading_screen"
+name = "Dark Loading Screen"
+version = "1.6.20-h3"
+authors = ["A5b84 (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0-or-later"
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins, beside data/ and assets/.
+# Cloth Config's textures and language files (LGPL-3.0, src/cloth).
+namespaces = ["dark_loading_screen_cloth"]
+api = "0.2"
+side = "client"
+# registries: "May add blocks, items, mob effects and entity types to your worlds".
+capabilities = ["registries"]
+description = "Turns the loading screen dark and lets you pick its colors and fade times. Unofficial Horizon port of Dark Loading Screen by A5b84, https://github.com/A5b84/dark-loading-screen."
+credits = "Original mod: Dark Loading Screen by A5b84, https://modrinth.com/mod/dark-loading-screen"
+homepage = "https://github.com/ItsTheLemon/horizon-dark-loading-screen"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+
+# `modifyFadeInAnim`, `modifyFadeOutAnim`: the reload overlay's fades last as long as the config says.
+[[native.mixin]]
+id = "reload_fade"
+target = "horizon_client::game::Game<'_>::render"
+kind = "HEAD"
+helper = "src/mixin/reload_fade.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "reload_ready"
+target = "horizon_client::game::packs::PackReload::finished"
+kind = "HEAD"
+cancellable = true
+priority = 90
+helper = "src/mixin/reload_ready.rs"
+bindings = [
+    { name = "reload", ty = "&mut PackReload", value = "self" },
+    { name = "frame_time", ty = "Option<std::time::Instant>", value = "frame_time" },
+]
+
+# `PreviewSplashOverlay`: the Preview button's overlay.
+[[native.mixin]]
+id = "preview_overlay"
+target = "horizon_client::game::Game<'_>::prepare_frame_hud"
+kind = "HEAD"
+helper = "src/mixin/preview_overlay.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "size", ty = "[u32; 2]", value = "size" },
+]
