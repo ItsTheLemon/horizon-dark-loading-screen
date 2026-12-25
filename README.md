@@ -14,6 +14,7 @@ A port of the Fabric mod [Dark Loading Screen](https://modrinth.com/mod/dark-loa
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [1.6.20-h4](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/tag/v1.6.20-h4) | [dark_loading_screen-1.6.20-h4.hmod](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/download/v1.6.20-h4/dark_loading_screen-1.6.20-h4.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.6.20-h3](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/tag/v1.6.20-h3) | [dark_loading_screen-1.6.20-h3.hmod](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/download/v1.6.20-h3/dark_loading_screen-1.6.20-h3.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.6.20-26.3-h3](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/tag/v1.6.20-26.3-h3) | [dark_loading_screen-1.6.20-26.3-h3.hmod](https://github.com/ItsTheLemon/horizon-dark-loading-screen/releases/download/v1.6.20-26.3-h3/dark_loading_screen-1.6.20-26.3-h3.hmod) |
 
