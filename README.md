@@ -8,7 +8,7 @@ A port of the Fabric mod [Dark Loading Screen](https://modrinth.com/mod/dark-loa
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The dark loading screen](screenshots/prev2.jpg)
+![The default colors, then two color sets of my own](screenshots/loading.gif)
 
 ## Download
 
@@ -45,11 +45,14 @@ It works as soon as you install it. You can also pick your own colors for the ba
 
 Taken in game with this port, on Minecraft 26.4.1.
 
+![The dark loading screen with the default colors](screenshots/default.jpg)
+*The dark loading screen with the default colors*
+
+![Pick your own colors in the settings](screenshots/colors.jpg)
+*Pick your own colors in the settings*
+
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
-
-![The preview fading in](screenshots/prev1.jpg)
-*The preview fading in*
 
 ## Settings
 
